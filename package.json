@@ -1,0 +1,1 @@
+{ "name": "dangri", "private": true, "version": "0.1.0", "scripts": { "dev": "tauri dev", "build": "tauri build", "web": "python3 -m http.server 8000 -d web" }, "devDependencies": { "@tauri-apps/cli": "2.13.1" } }

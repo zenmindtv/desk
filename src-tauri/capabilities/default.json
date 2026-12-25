@@ -1,0 +1,1 @@
+{ "$schema": "../gen/schemas/desktop-schema.json", "identifier": "default", "description": "页面能向电脑要的：拖动窗口、听菜单", "windows": ["main"], "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize"] }

@@ -1,0 +1,99 @@
+/* 当日自己的部分。底子（配色、纸、竹简、绳）在 app.css，和 Today 一家 */
+.k-diary{--c:color-mix(in srgb,var(--zhu) 84%,var(--ink))}
+#bar{display:none}
+.mac #bar{display:block;position:fixed;inset:0 0 auto 0;height:30px;z-index:13}
+.mac #cha{top:34px}
+#cha{position:fixed;width:auto;padding:0 8px;display:flex;align-items:center;gap:8px;font-size:15px}
+#cha svg{width:22px;height:22px;margin:0}
+body{min-width:760px}
+#corner{color:var(--ink)}
+#corner>button{padding:0 10px;font-size:15px}
+@media(hover:hover){#corner>button:hover{color:var(--qing)}}
+#app{gap:24px}
+/* 一周 */
+#week .days button{position:relative}
+#week .days .on{color:var(--ink)}
+/* 月历 */
+.cg button{position:relative;height:56px;padding:5px 0 0;display:block;background:none;text-align:center;font-size:19px;line-height:22px;color:var(--ink)}
+.cg button .knot{position:absolute;top:2px;right:1px;width:15px;height:15px}
+@media(hover:hover){.cg button:hover{background:color-mix(in srgb,var(--qing) 9%,transparent)}}
+/* 日课 */
+#habT{margin:0;font-size:18px;line-height:44px;letter-spacing:.12em}
+#todo{display:flex;flex-wrap:wrap;gap:0 20px;flex:1;min-width:0}
+#todo button{min-height:44px;padding:0 2px;border:0;background:none;display:inline-flex;align-items:center;gap:7px}
+#todo b{font:17px/1.5 var(--kai)}
+#todo circle{stroke:var(--dot);stroke-width:1.1;stroke-dasharray:46 8;stroke-linecap:round}
+#todo path{fill:var(--ink);stroke:none;opacity:0;transform-origin:12px 12px;transition:opacity .4s var(--ease)}
+#todo [aria-pressed=true] path{opacity:.86}
+#todo [aria-pressed=true] b{color:var(--mut)}
+#todo .dian path{animation:dian .6s var(--ease)}
+@keyframes dian{0%{transform:scale(.2);opacity:.2}100%{transform:scale(1);opacity:.86}}
+@media(hover:hover){#todo button:hover b{color:var(--qing)}}
+#kePan{flex:1 1 100%;margin:4px 0 16px;padding:10px 18px 12px;border:1px solid var(--dot);border-radius:2px;background:color-mix(in srgb,var(--sheet) 80%,transparent)}
+#kePan ul{margin:0;padding:0;list-style:none}
+#kePan li,#keF{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}
+#keF[hidden]{display:none}
+#kePan input{flex:1;min-width:0;height:44px;padding:0;border:0;outline:0;background:none;font:18px/1.5 var(--kai);color:var(--ink)}
+#kePan li:focus-within,#keF:focus-within{border-color:var(--ink)}
+#kePan .go,#corner .go{min-height:44px;padding:0 4px}
+#keS{margin:6px 0 0;font-size:15px;color:var(--mut)}
+#keS .go{margin-right:12px}
+input::placeholder{color:var(--mut);opacity:1}
+/* 抽屉里 */
+.pull textarea{flex:1;min-height:0}
+#jt{padding-top:2px}
+#jh small{margin-left:14px;font-size:15px;letter-spacing:.04em;color:var(--mut)}
+#jNav{display:flex;align-items:center;margin:-7px 0}
+#jNav button{min-width:44px;height:44px;padding:0;border:0;background:none}
+#jNav button[disabled]{opacity:.3;cursor:default}
+#jNav svg,#hNav svg{display:block;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.page .btnrow{margin-top:8px}
+.btnrow .go{min-height:44px;padding:0 8px}
+#lsheet{--h1:min(820px,84vh)}
+@media(max-width:1130px){#roll,#lsheet{--h1:78%}}
+/* 信笺：只有四种，都素 */
+.jianzhi{--p:var(--sheet);--r:transparent;flex:1;min-height:0;display:flex;flex-direction:column;padding:18px 26px 14px;border:1px solid var(--line);border-radius:2px;background:var(--li),var(--p)}
+.jianzhi[data-p=zhu]{--r:color-mix(in srgb,var(--zhu) 42%,transparent)}
+.jianzhi[data-p=wu]{--r:color-mix(in srgb,var(--ink) 30%,transparent)}
+.jianzhi[data-p=yue]{--p:color-mix(in srgb,var(--sheet) 72%,#a9bdb6)}
+.jianzhi:is([data-p=zhu],[data-p=wu]){border:2px solid var(--r);outline:1px solid var(--r);outline-offset:-7px}
+.jianzhi input{height:42px;padding:0;border:0;outline:0;background:none;font:calc(18px*var(--fs))/1.5 var(--kai);color:var(--ink)}
+.jianzhi textarea{--row:calc(18px*var(--fs)*var(--lh));background:linear-gradient(var(--r),var(--r)) 0 0/0 0,repeating-linear-gradient(180deg,transparent 0 calc(var(--row) - 1px),var(--r) calc(var(--row) - 1px) var(--row));background-attachment:scroll,local}
+.luo{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding-top:6px;color:var(--mut);font-family:var(--kai)}
+.luo input{flex:1;min-width:0;text-align:right}
+#lp{margin-top:6px}
+/* 往日 */
+#rollIn button.r{cursor:pointer}
+.only{display:flex;gap:18px;align-items:center;margin:6px 0 0;color:var(--mut)}
+.kl{margin:0;padding:8px 0;color:var(--mut)}
+.kong{padding-top:40px}
+#rollList .line{margin:20px auto;display:block}
+/* 桌沿 */
+#tools{grid-template-columns:repeat(4,1fr);max-width:640px}
+#tools button{letter-spacing:.24em;text-indent:.24em;font-size:16px}
+@media(hover:hover){#tools button:hover{color:var(--qing)}}
+#web{margin:-14px 0 0;font-size:14px;color:var(--mut)}#web .go{margin-left:8px;font-size:14px;min-height:30px}
+#toast{z-index:60}
+#toast button{margin-left:16px;padding:0;border:0;border-bottom:1px solid currentColor;background:none;pointer-events:auto}
+/* 成图 */
+#pic{width:min(1040px,calc(100vw - 40px));height:min(860px,calc(100dvh - 40px));max-height:none;margin:auto;padding:0 30px 24px;border:2px solid var(--dot);border-radius:3px;background-color:var(--sheet);color:var(--ink);font:inherit;overflow:hidden}
+#pic[open]{display:flex;flex-direction:column}#pic::backdrop{background:rgba(35,28,20,.34)}
+.pw2{flex:1;min-height:0;display:flex;gap:30px}
+#picV{flex:1;min-width:0;overflow:auto;padding:22px;background:color-mix(in srgb,var(--silk) 70%,var(--bg));display:flex;flex-direction:column;align-items:center;gap:22px;outline:0}
+#picV canvas{display:block;flex:none;width:min(100%,460px);height:auto;border:1px solid var(--line)}
+.pc{flex:0 0 216px;display:flex;flex-direction:column}
+#pic h3,#set h4{margin:10px 0 0;font-size:16px;font-weight:400;letter-spacing:.12em;color:var(--mut)}
+#pic .sm{margin:14px 0;font-size:14px;color:var(--mut)}
+#picSave{margin-top:auto;min-height:48px}#picCopy{margin-top:10px}
+#set h4{margin-top:22px;color:var(--ink)}
+#sPath{font-family:var(--kai);overflow-wrap:anywhere}
+.sr>span{flex:none;min-width:4em}
+#zhTodo button{cursor:pointer}
+.k-note{--c:var(--lv)}.k-letter{--c:var(--qing)}
+#rollF button,#hF button{position:relative;min-height:44px;padding:0 2px;border:0;background:none;color:var(--mut)}
+#rollF [aria-pressed=true],#hF [aria-pressed=true]{color:var(--ink)}
+#tools button{min-height:52px;padding:0;border:0;background:none}
+#todo [aria-pressed=true] circle{stroke:var(--mut)}#todo [aria-pressed=true] path{stroke:none}
+#rollIn .none,#rollIn .meta{color:var(--mut)}
+/* 苹果的内核算按钮的宽和别家不一样，写死才不会挤成一团 */
+#week .days button{flex:none;width:46px;min-width:46px}

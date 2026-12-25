@@ -1,0 +1,31 @@
+[package]
+name = "dangri"
+version = "0.1.0"
+description = "当日，一张自己的书桌"
+edition = "2021"
+
+[lib]
+name = "dangri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-single-instance = "2"
+serde_json = "1"
+trash = "5"
+
+[features]
+# 打包时的自动检查用，给人用的版本不开
+smoke = []
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

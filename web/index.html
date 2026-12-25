@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>当日 · 一张自己的书桌</title>
+<meta name="description" content="写点纸条，写点日记，写信给朋友。字都留在自己这里。">
+<meta name="theme-color" content="#E8DFCE">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/zhuque/zhuque.css">
+<link rel="stylesheet" href="fonts/wenkai/wenkai.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="dangri.css">
+<script src="skin.js"></script>
+</head>
+<body>
+<div id="bar" data-tauri-drag-region></div>
+<div id="app">
+  <button type="button" id="cha" title="查阅写过的字"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.300" cy="10.300" r="6.300"/><path d="M15 15l5.600 5.600"/></svg><span>查阅</span></button>
+  <div id="corner">
+    <button id="skin" type="button" title="换一套颜色"><span id="skinName"></span></button>
+    <button id="setBtn" type="button">设置</button>
+  </div>
+
+  <aside id="roll" class="pull" aria-label="往日">
+    <div id="rollIn" class="in" inert>
+      <div id="rollQ"><input type="text" id="rq" placeholder="查阅写过的字" aria-label="查阅写过的字" autocomplete="off" spellcheck="false"><button type="button" id="rqx" class="go" hidden>清空</button></div>
+      <nav id="rollF" aria-label="看哪一种"></nav>
+      <div id="rollList" tabindex="-1"></div>
+    </div>
+    <button type="button" id="spine" class="spine" aria-expanded="false" aria-controls="rollIn"><span>往日</span></button>
+  </aside>
+  <aside id="heat" class="pull" aria-labelledby="hh">
+    <div id="heatIn" class="in page" inert>
+      <h2><span id="hh">墨迹</span><span id="hNav"></span></h2>
+      <nav id="hF" aria-label="看哪一种"></nav>
+      <div id="hG"></div>
+      <p id="hT" aria-live="polite"></p>
+    </div>
+    <button type="button" id="hspine" class="spine" aria-expanded="false" aria-controls="heatIn"><span>墨迹</span></button>
+  </aside>
+  <aside id="lsheet" class="pull right" aria-label="写信">
+    <button type="button" id="lspine" class="spine" aria-expanded="false" aria-controls="lpage"><span>写封信</span></button>
+    <div id="lpage" class="in page" inert>
+      <h2><span id="lh">写封信</span><button type="button" id="lnew" class="go" hidden>另写一封</button></h2>
+      <div id="lz" class="jianzhi">
+        <input type="text" id="lto" maxlength="60" placeholder="写给谁" aria-label="写给谁" autocomplete="off" spellcheck="false">
+        <textarea id="lt" placeholder="见字如面" aria-label="信的正文" spellcheck="false"></textarea>
+        <div class="luo"><input type="text" id="lfr" maxlength="40" placeholder="落款" aria-label="落款" autocomplete="off" spellcheck="false"><span id="ld"></span></div>
+      </div>
+      <div id="lp" class="seg" role="group" aria-label="信笺"></div>
+      <div class="btnrow"><span id="lhint" class="hint" role="status"></span><button type="button" class="go" id="ldel" hidden>删去</button><button type="button" class="go" data-copy="lt">复制</button><button type="button" class="line" data-pic="letter">成图</button><button type="button" class="act" id="ldone">收好</button></div>
+    </div>
+  </aside>
+  <aside id="diary" class="pull right" aria-label="日记">
+    <button type="button" id="jspine" class="spine" aria-expanded="false" aria-controls="jpage"><span>日记</span></button>
+    <div id="jpage" class="in page" inert>
+      <h2><span id="jh"></span><span id="jNav"></span></h2>
+      <textarea id="jt" placeholder="今日如何" aria-label="日记" spellcheck="false"></textarea>
+      <div class="btnrow"><span id="jhint" class="hint" role="status"></span><button type="button" class="go" id="jdel" hidden>删去</button><button type="button" class="go" data-copy="jt">复制</button><button type="button" class="line" data-pic="diary">成图</button><button type="button" class="act" id="jdone">收好</button></div>
+    </div>
+  </aside>
+
+  <nav id="week" aria-label="最近七天"></nav>
+  <section id="cal" class="leaf" aria-label="月历" hidden></section>
+
+  <main id="home">
+    <h1 class="date"><span id="dateBig"></span><span id="dateSub"></span></h1>
+    <section id="hab" aria-labelledby="habT">
+      <h2 id="habT">日课</h2><div id="todo"></div><button type="button" id="rem" aria-expanded="false" aria-controls="kePan" aria-label="敲木鱼，改日课" title="敲一下，添改日课"><svg viewBox="0 0 40 36" aria-hidden="true"><path class="yu" d="M8 15C11 11 15 10 19 10c7 0 13 5 13 12 0 5-5 8-13 8S5 27 5 23c0-3 1-6 3-8z"/><path class="yu" d="M8 15c-3-1-5 1-5 3s1 3 3 3"/><path class="kou" d="M31 23c-5 1-10 1-15-1"/><circle class="dong" cx="16" cy="22" r="2"/><path d="M9 34h20"/><g class="chui"><path d="M39 1L30 7"/><ellipse cx="28" cy="8" rx="3" ry="2" transform="rotate(-32 28 8)"/></g></svg></button>
+      <div id="kePan" hidden>
+        <ul id="keL"></ul>
+        <form id="keF" autocomplete="off"><input type="text" id="keI" maxlength="16" placeholder="每日想做的一件小事" aria-label="添一件日课"><button type="submit" class="go">添上</button></form>
+        <p id="keS"></p>
+      </div>
+    </section>
+    <section id="box" class="leaf" aria-labelledby="nh">
+      <h2><span id="nh">纸条</span></h2>
+      <textarea id="nt" placeholder="想到什么，写下来" aria-label="纸条" spellcheck="false"></textarea>
+      <div class="btnrow">
+        <span id="hint" class="hint"></span>
+        <button type="button" class="go" id="ndel" hidden>删去</button>
+        <button type="button" class="go" data-copy="nt">复制</button>
+        <button type="button" class="line" id="noEdit" hidden>不改了</button>
+        <button type="button" class="line" data-pic="note">成图</button>
+        <button type="button" class="act" id="nsave">记下</button>
+      </div>
+      <button type="button" id="wu" aria-label="写一张纸条" title="写一张"><span class="ting"><svg viewBox="0 0 64 64" aria-hidden="true">
+        <g class="chi"><path d="M31 23C22 13 9 9 3 13c-1 6 14 12 28 12z"/><path d="M30.500 27C20 25 8 29 5 36c5 4 18-2 25.500-7z"/></g><g class="chi r"><path d="M33 23c9-10 22-14 28-10 1 6-14 12-28 12z"/><path d="M33.500 27c10.500-2 22.500 2 25.500 9-5 4-18-2-25.500-7z"/></g>
+        <path class="wei" d="M32 28v30"/><path class="shen" d="M29.200 20.500c0-2 5.600-2 5.600 0l-.8 9.500h-4z"/><circle class="tou" cx="32" cy="17" r="3.600"/></svg></span></button>
+    </section>
+    <section id="old" aria-label="旧日一则" hidden></section>
+  </main>
+
+  <nav id="tools" aria-label="书桌"><button type="button" data-go="note">纸条</button><button type="button" data-go="diary">日记</button><button type="button" data-go="letter">写信</button><button type="button" data-go="keep">存稿</button></nav>
+  <p id="web" hidden>试用版：写的字只存在这个浏览器里，清了浏览器就没了。<button type="button" class="go" data-go="keep">导出带走</button></p>
+</div>
+
+<dialog id="pic" aria-labelledby="picH">
+  <div class="sh"><h2 id="picH">成图</h2><button type="button" id="picX" class="go">收起</button></div>
+  <div class="pw2"><div id="picV" tabindex="0" aria-label="预览"></div>
+  <div class="pc">
+    <h3>笺</h3><div id="pPaper" class="seg" role="group" aria-label="笺"></div>
+    <h3>行款</h3><div id="pDir" class="seg" role="group" aria-label="行款"></div>
+    <h3>当日小印</h3><div id="pSeal" class="seg" role="group" aria-label="当日小印"></div>
+    <p id="picN" class="sm" role="status"></p>
+    <button type="button" class="act" id="picSave">存成图片</button><button type="button" class="line" id="picCopy">复制图片</button>
+  </div></div>
+</dialog>
+
+<dialog id="zhuan" aria-labelledby="zhH">
+  <div class="zh"><h2 id="zhH">香篆</h2><button type="button" id="zhX" class="go">收起</button></div>
+  <div id="zhPan"></div>
+  <div id="zhFace" aria-live="polite" hidden></div>
+  <form id="zhAsk" autocomplete="off">
+    <input type="text" id="zhWhat" maxlength="100" placeholder="这盘香，用来做什么" aria-label="这盘香用来做什么，可以不写">
+    <div id="zhTodo" role="group" aria-label="从日课里挑"></div>
+    <div id="zhLong" class="seg" role="group" aria-label="烧多久"></div>
+    <button type="submit" class="act" id="zhGo">点香</button>
+  </form>
+</dialog>
+
+<dialog id="set" aria-labelledby="setH">
+  <div class="sh"><h2 id="setH">设置</h2><button type="button" id="setX" class="go">收起</button></div>
+  <section id="sKeep"><h3>存稿</h3>
+    <div id="sFolder" hidden><p>每一条都是一个文件，放在：<br><span id="sPath"></span></p>
+      <div class="sb"><button type="button" class="line" id="sOpen">打开文件夹</button><button type="button" class="line" id="sMove">换个地方放</button></div>
+      <p class="sm">里面的「当日全集.md」把写过的都合在一处，随写随更新。「备份」里每天留一份，留三十天。想在两台电脑间带着走，可以把它换到网盘的文件夹里。</p></div>
+    <p id="sWeb" hidden>写的字只存在这个浏览器里。换浏览器、清数据，就没有了，请常导出。以后装了桌面版，用「搬家文件」带过去。</p>
+    <h4>合成一份</h4>
+    <div class="sr"><span>哪一段</span><div id="sRange" class="seg" role="group" aria-label="哪一段"></div></div>
+    <div class="sr"><span>哪几样</span><div id="sKinds" class="seg" role="group" aria-label="哪几样"></div></div>
+    <div class="sb"><button type="button" class="act" id="sMd">存成 Markdown</button><button type="button" class="line" id="sCp">整份复制</button></div>
+    <p class="sm" id="sCount"></p>
+    <p class="sm">合成的一份按日子排好，哪种软件都能打开。想请 AI 帮着看，把它交给你用的 AI 就行。当日自己不连网，也不替你上传。</p>
+    <h4>搬家</h4>
+    <div class="sb"><button type="button" class="line" id="sPack">存一份搬家文件</button><button type="button" class="line" id="sTake">从文件带进来</button><input type="file" id="sFile" accept=".json,application/json" hidden></div>
+    <p class="sm">带进来时只补缺的，不盖现在的。每天的备份也能这样带回来。</p></section>
+  <section><h3>字</h3>
+    <div class="sr"><span>大小</span><div id="sFs" class="seg" role="group" aria-label="字的大小"></div></div>
+    <div class="sr"><span>行距</span><div id="sLh" class="seg" role="group" aria-label="行距"></div></div>
+    <p id="sTry">山中何所有，岭上多白云。只可自怡悦，不堪持赠君。</p></section>
+  <section><h3>配色</h3><div id="sSkin" class="seg" role="group" aria-label="配色"></div></section>
+  <section><h3>声音</h3><div class="sr"><span>木鱼引磬</span><div id="sSnd" class="seg" role="group" aria-label="声音"></div></div>
+    <div class="sr"><span>香上报时</span><div id="sBs" class="seg" role="group" aria-label="半点和整点报时"></div></div><p class="sm">半点铜珠落碟，整点引磬一声。白天是早上七点到晚上十点。</p></section>
+  <section id="sKeysBox"><h3>快捷键</h3><dl id="sKeys"></dl><p class="sm">字母键在没打字的时候才管用。</p></section>
+  <p class="sm sv" id="sVer"></p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="lib.js"></script>
+<script src="store.js"></script>
+<script src="picture.js"></script>
+<script src="rustic.js"></script>
+<script src="sound.js"></script>
+<script src="desk.js"></script>
+<script src="app.js"></script>
+<script src="incense.js"></script>
+</body>
+</html>
