@@ -46,7 +46,7 @@
 | `src-tauri/src/lib.rs` | 桌面一侧。页面只碰得到「当日」文件夹和存储窗口里选定的地方 |
 | `src-tauri/smoke.js` | 打包时的自检 |
 
-试页面：`npm run web`。出安装包：推 `v0.1.0` 这样的标签，在 GitHub 的 Actions 里下载。版本号要同时改 `package.json`、`src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml` 和 `web/app.js`。
+试页面：`npm run web`。出安装包：推 `v0.1.0` 这样的标签，或在 Actions 里手动点「安装包」。打好的在 `installer` 分支。版本号要同时改 `package.json`、`src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml` 和 `web/app.js`。
 
 字体：朱雀仿宋、霞鹜文楷、EB Garamond，都是 SIL OFL，许可在 `web/fonts/`。
 

@@ -62,3 +62,16 @@ jobs:
         with: { name: check-windows, path: check }
       - uses: actions/upload-artifact@v4
         with: { name: dangri-windows, path: out }
+  # 和 LetterYours 一样，把最新的安装包放进 installer 分支，网站的下载栏从这里取。每次整个换掉，不攒旧的
+  shelf:
+    needs: [mac, windows]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: got }
+      - run: |
+          mkdir out && cp got/dangri-mac/* got/dangri-windows/* out/ && cp -r got/check-mac got/check-windows out/ && node -p "require('./package.json').version" > out/version.txt && cd out && sha256sum dangri-* > sha256.txt
+          git init -q -b installer && git add . && git -c user.name=zenmindtv -c user.email=zenmindtv@users.noreply.github.com commit -qm "最新安装包"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" installer
