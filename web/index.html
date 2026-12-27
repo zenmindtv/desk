@@ -27,6 +27,7 @@
       <div id="rollQ"><input type="text" id="rq" placeholder="查阅写过的字" aria-label="查阅写过的字" autocomplete="off" spellcheck="false"><button type="button" id="rqx" class="go" hidden>清空</button></div>
       <nav id="rollF" aria-label="看哪一种"></nav>
       <div id="rollList" tabindex="-1"></div>
+      <div class="shou"><button type="button" class="line" data-shou="roll">收起</button></div>
     </div>
     <button type="button" id="spine" class="spine" aria-expanded="false" aria-controls="rollIn"><span>往日</span></button>
   </aside>
@@ -36,6 +37,7 @@
       <nav id="hF" aria-label="看哪一种"></nav>
       <div id="hG"></div>
       <p id="hT" aria-live="polite"></p>
+      <div class="shou"><button type="button" class="line" data-shou="heat">收起</button></div>
     </div>
     <button type="button" id="hspine" class="spine" aria-expanded="false" aria-controls="heatIn"><span>墨迹</span></button>
   </aside>
@@ -92,7 +94,7 @@
     <section id="old" aria-label="旧日一则" hidden></section>
   </main>
 
-  <nav id="tools" aria-label="书桌"><button type="button" data-go="note">纸条</button><button type="button" data-go="diary">日记</button><button type="button" data-go="letter">写信</button><button type="button" data-go="keep">存稿</button></nav>
+  <nav id="tools" aria-label="书桌"><button type="button" data-go="note">纸条</button><button type="button" data-go="diary">日记</button><button type="button" data-go="letter">写信</button><button type="button" class="zhai" data-go="roll">往日</button><button type="button" class="zhai" data-go="heat">墨迹</button><button type="button" data-go="keep">存稿</button></nav>
   <p id="web" hidden>试用版：写的字只存在这个浏览器里，清了浏览器就没了。<button type="button" class="go" data-go="keep">导出带走</button></p>
 </div>
 
