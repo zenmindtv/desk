@@ -3,6 +3,8 @@
 const VERSION = '0.1.0', mac = /Mac/.test(navigator.platform || ''), D = Store, today = () => dk(new Date());
 document.documentElement.classList.toggle('mac', D.desktop && mac);
 const KIND = [['note', '纸条', '则'], ['diary', '日记', '篇'], ['letter', '写信', '封']], NAME = { note: '纸条', diary: '日记', letter: '信' };
+// 手指用的机器：点开旧的先看，不急着弹键盘
+const touch = matchMedia('(hover:none) and (pointer:coarse)').matches;
 const list = () => D.all(), openDlg = () => ['pic', 'zhuan', 'set'].map($).find(d => d.open);
 
 // ---------- 页角小字 ----------
@@ -84,13 +86,13 @@ function keDo(x, on) { const k = today(), a = D.ke.done[k] || (D.ke.done[k] = []
 const keClean = s => s.replace(/\s+/g, ' ').replace(/^[-*#\s]+/, '').trim().slice(0, 16);
 function keAdd(s) { s = keClean(s); if (!s) return; if (D.ke.now.includes(s)) return toast('已经有这一件了'); if (D.ke.now.length >= 7) return; D.ke.now.push(s); D.ke.rest = D.ke.rest.filter(x => x !== s); keSave(); }
 $('todo').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const x = b.dataset.t, on = b.getAttribute('aria-pressed') !== 'true'; if (on) Sound.yu(); keDo(x, on); const n = $('todo').querySelector(`[data-t="${CSS.escape(x)}"]`); if (n) { n.focus({ preventScroll: true }); if (on) n.classList.add('dian'); } });
-function knock(on = $('kePan').hidden) { Sound.yu(); strike($('rem').querySelector('.chui'), -16); $('kePan').hidden = !on; $('rem').setAttribute('aria-expanded', String(on)); drawKe(); if (on) ($('keF').hidden ? $('rem') : $('keI')).focus(); }
+function knock(on = $('kePan').hidden) { Sound.yu(); strike($('rem').querySelector('.chui'), -16); $('kePan').hidden = !on; $('rem').setAttribute('aria-expanded', String(on)); drawKe(); if (on && !touch) ($('keF').hidden ? $('rem') : $('keI')).focus(); }
 $('rem').onclick = () => knock();
 $('keF').onsubmit = e => { e.preventDefault(); keAdd($('keI').value); $('keI').value = ''; $('keI').focus(); };
 $('kePan').addEventListener('click', e => {
   const r = e.target.closest('[data-rest]'), a = e.target.closest('[data-add]'), u = e.target.closest('[data-up]'), n = D.ke.now;
   if (a) keAdd(a.dataset.add); else if (r) { const [x] = n.splice(+r.dataset.rest, 1); D.ke.rest = [x, ...D.ke.rest.filter(y => y !== x)]; keSave(); } else if (u) { const i = +u.dataset.up; [n[i - 1], n[i]] = [n[i], n[i - 1]]; keSave(); } else return;
-  $('keI').focus();
+  if (!touch) $('keI').focus();
 });
 $('keL').addEventListener('change', e => { // 改名：以前记的也跟着改
   const i = +e.target.dataset.i, was = D.ke.now[i], s = keClean(e.target.value); if (!s || s === was) return void (e.target.value = was); if (D.ke.now.includes(s)) { e.target.value = was; return toast('已经有这一件了'); }
@@ -138,7 +140,7 @@ async function jSave() {
 const jFlush = () => { if (jT) jSave(); const e = jId && D.entries.get(jId); if (e && !e.text.trim()) { D.drop(e).catch(fail); jId = ''; } };
 jt.addEventListener('input', () => { clearTimeout(jT); jT = setTimeout(jSave, 600); jSay(); });
 $('jNav').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; const n = +b.dataset.j; setDiary(n ? dk(addD(pk(jDay), n)) : today()); ($('jNav').querySelector(`[data-j="${n}"]:not([disabled])`) || jt).focus({ preventScroll: true }); });
-function openDiary(k, id) { setDiary(k || today(), id); right.set(true); jt.focus({ preventScroll: true }); }
+function openDiary(k, id) { setDiary(k || today(), id); right.set(true); if (!touch || !jt.value) jt.focus({ preventScroll: true }); }
 $('jdone').onclick = () => right.set(false); $('jdel').onclick = () => { clearTimeout(jT); jT = 0; const e = D.entries.get(jId); jId = ''; jt.value = ''; jSay(); if (e) remove(e); };
 
 // ---------- 写信 ----------
@@ -159,7 +161,7 @@ const lFlush = () => { if (lT) lSave(); const e = lId && D.entries.get(lId); if 
 for (const i of [lt, lto, lfr]) i.addEventListener('input', () => { clearTimeout(lT); lT = setTimeout(lSave, 700); lSay(); });
 lto.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); lt.focus(); } });
 $('lp').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; lPaper = b.dataset.k; ls.set('dangri-jian', lPaper); drawPaper(); $('lp').querySelector(`[data-k="${lPaper}"]`).focus(); if (lId) lSave(); });
-function openLetter(id) { if (id) setLetter(D.entries.get(id)); lsheet.set(true); (lto.value || lt.value ? lt : lto).focus({ preventScroll: true }); }
+function openLetter(id) { if (id) setLetter(D.entries.get(id)); lsheet.set(true); if (!touch || !lt.value) (lto.value || lt.value ? lt : lto).focus({ preventScroll: true }); }
 $('lnew').onclick = () => { setLetter(null); lto.focus(); }; $('ldone').onclick = () => lsheet.set(false); $('ldel').onclick = () => { clearTimeout(lT); lT = 0; const e = D.entries.get(lId); lId = ''; setLetter(null); if (e) remove(e); };
 
 // ---------- 往日和查阅 ----------
@@ -209,7 +211,7 @@ let hF = 'all', hOff = 0, hDays = new Map();
 const hSay = c => KIND.filter(([k]) => c && c[k]).map(([k, n, u]) => `${NAME[k]}${hNum(c[k])}${u}`).join('，');
 function drawHeat(days, t0) {
   if (!$('heat').matches('.open,.drag')) return; hDays = new Map(); for (const [k, l] of days) { const c = {}; for (const e of l) c[e.kind] = (c[e.kind] || 0) + 1; hDays.set(k, c); }
-  const sum = c => !c ? 0 : hF === 'all' ? KIND.reduce((n, [k]) => n + (c[k] || 0), 0) : c[hF] || 0, box = $('hG'), n = Math.max(8, Math.min(53, Math.floor((box.clientWidth - 26) / 23))), t = pk(t0), end = addD(t, 6 - (t.getDay() + 6) % 7 - hOff * n * 7), start = addD(end, 1 - n * 7);
+  const sum = c => !c ? 0 : hF === 'all' ? KIND.reduce((n, [k]) => n + (c[k] || 0), 0) : c[hF] || 0, box = $('hG'), n = Math.max(8, Math.min(53, Math.floor((box.clientWidth - 26) / ((parseFloat(getComputedStyle(box).getPropertyValue('--cell')) || 20) + 3)))), t = pk(t0), end = addD(t, 6 - (t.getDay() + 6) % 7 - hOff * n * 7), start = addD(end, 1 - n * 7);
   $('hF').innerHTML = [['all', '全部'], ...KIND].map(([k, name]) => `<button type="button" class="k-${k}" data-f="${k}" aria-pressed="${hF === k}">${name}</button>`).join('');
   let g = '', m = '', lastM = -1, wrote = 0; const tot = { note: 0, diary: 0, letter: 0 };
   for (let w = 0; w < n; w++) {
@@ -257,13 +259,26 @@ $('old').addEventListener('click', e => {
 const both = () => innerWidth >= 1131;
 const left = pull($('roll'), $('spine'), 1, reRoll, () => both() ? [heat] : [heat, right, lsheet]);
 const heat = pull($('heat'), $('hspine'), 1, reHeat, () => both() ? [left] : [left, right, lsheet]);
-const right = pull($('diary'), $('jspine'), -1, () => { if (!jt.value && jDay !== today()) setDiary(today()); setTimeout(() => right.open && jt.focus({ preventScroll: true })); }, () => both() ? [lsheet] : [left, heat, lsheet]);
-const lsheet = pull($('lsheet'), $('lspine'), -1, () => { setTimeout(() => { if (lsheet.open && !$('lpage').contains(document.activeElement)) (lto.value || lt.value ? lt : lto).focus({ preventScroll: true }); }); }, () => both() ? [right] : [left, heat, right]);
+const right = pull($('diary'), $('jspine'), -1, () => { if (!jt.value && jDay !== today()) setDiary(today()); setTimeout(() => right.open && !(touch && jt.value) && jt.focus({ preventScroll: true })); }, () => both() ? [lsheet] : [left, heat, lsheet]);
+const lsheet = pull($('lsheet'), $('lspine'), -1, () => { setTimeout(() => { if (lsheet.open && !(touch && lt.value) && !$('lpage').contains(document.activeElement)) (lto.value || lt.value ? lt : lto).focus({ preventScroll: true }); }); }, () => both() ? [right] : [left, heat, right]);
 for (const [p, fl, blank] of [[right, jFlush, () => setDiary(today())], [lsheet, lFlush, () => { }]]) { const set = p.set; p.set = (o, f) => { const was = p.open; set(o, f); if (was && !p.open) { fl(); render(); blank(); } }; }
 { const set = left.set; left.set = (o, f) => { set(o, f); if (!o) rollDay = ''; }; }
 for (const id of ['roll', 'heat', 'diary', 'lsheet']) Rustic.jian($(id)); for (const id of ['rollList', 'lt', 'nt', 'jt']) Rustic.sheng($(id));
 $('tools').insertAdjacentHTML('afterbegin', Rustic.cord());
-document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) ({ note: () => openNote(''), diary: () => openDiary(), letter: () => openLetter(), keep: () => openSet() })[g.dataset.go](); });
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) ({ note: () => openNote(''), diary: () => openDiary(), letter: () => openLetter(), keep: () => openSet(), roll: () => left.set(true), heat: () => heat.set(true) })[g.dataset.go](); const s = e.target.closest('[data-shou]'); if (s) (s.dataset.shou === 'roll' ? left : heat).set(false); });
+
+// ---------- 手机键盘 ----------
+// 键盘有的盖在页面上（苹果），有的把页面压矮（部分安卓），所以拿看得见的高度和没键盘时的比
+if (touch && window.visualViewport) {
+  const vv = visualViewport, root = document.documentElement, full = {}; let was = false;
+  const fit = () => {
+    if (vv.scale > 1.05) return; const w = innerWidth, a = document.activeElement, typing = !!a && a.matches('textarea,input[type=text]') && !openDlg();
+    if (!full[w] || !typing && !was) full[w] = Math.max(vv.height, innerHeight); const on = (was || typing) && vv.height < full[w] * .78; // 点「记下」时字框先失焦，这时不能收，不然按钮从手指底下跑掉
+    if (on) for (const [k, v] of [['--kh', vv.height], ['--kt', vv.offsetTop], ['--kb', Math.max(0, innerHeight - vv.height)]]) root.style.setProperty(k, Math.round(v) + 'px');
+    root.classList.toggle('kb', on); if (on && !was && a === nt) scrollTo(0, scrollY + bx.getBoundingClientRect().top - 8); if (on !== was) { was = on; Rustic.refresh(); }
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); addEventListener('focusin', fit); fit();
+}
 
 // ---------- 复制 ----------
 async function copyText(t, say = '已复制') {

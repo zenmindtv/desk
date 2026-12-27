@@ -5,7 +5,6 @@
 .mac #cha{top:34px}
 #cha{position:fixed;width:auto;padding:0 8px;display:flex;align-items:center;gap:8px;font-size:15px}
 #cha svg{width:22px;height:22px;margin:0}
-body{min-width:760px}
 #corner{color:var(--ink)}
 #corner>button{padding:0 10px;font-size:15px}
 @media(hover:hover){#corner>button:hover{color:var(--qing)}}
@@ -97,3 +96,90 @@ input::placeholder{color:var(--mut);opacity:1}
 #rollIn .none,#rollIn .meta{color:var(--mut)}
 /* 苹果的内核算按钮的宽和别家不一样，写死才不会挤成一团 */
 #week .days button{flex:none;width:46px;min-width:46px}
+
+.shou{display:none}
+/* ---------- 手机 ----------
+   宽 760 以下才算；桌面版窗口最窄 900，碰不到这里 */
+#tools .zhai{display:none}
+@media(max-width:760px){
+  #cha{position:absolute;top:2px;left:20px}
+  #corner{right:20px}
+  #skinName{display:inline}
+  /* 竹简只露一条边，手指按得到的地方放宽一点 */
+  .spine::after{content:"";position:absolute;inset:0 -8px}
+  /* 往日、墨迹在底下也放一份，不必去够屏幕边 */
+  #tools{grid-template-columns:repeat(6,1fr);gap:0}
+  #tools .zhai{display:block}
+  #tools button{letter-spacing:.06em;text-indent:.06em;white-space:nowrap}
+  #web{margin-top:-8px;line-height:1.6}
+  #web .go{min-height:44px}
+  .shou{display:flex;justify-content:flex-end}
+  #rollIn .shou{padding:4px 18px 12px}
+  #rollList{margin-bottom:0}
+  .shou .line{flex:0 0 auto}
+  #kePan li,#keF{gap:8px}
+  #kePan .go{white-space:nowrap}
+  #lsheet .jianzhi{padding:12px 18px 10px}
+  /* 成图：上面看图，下面挑笺 */
+  #pic{width:calc(100vw - 24px);height:calc(100dvh - 24px);padding:0 18px 16px}
+  .pw2{flex-direction:column;gap:10px}
+  #picV{padding:14px}
+  .pc{flex:none;flex-flow:row wrap;align-items:center;gap:0 10px}
+  #pic h3{flex:0 0 4.6em;margin:0;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+  .pc .seg{flex:1 1 calc(100% - 6em);gap:0}
+  .pc .seg button{padding:0 5px;font-size:16px}
+  #pic .sm{flex:1 1 100%;margin:4px 0}
+  #pic .sm:empty{display:none}
+  .pc>.act,.pc>.line{flex:1 1 0;min-height:48px;margin-top:8px;padding:0 8px}
+}
+@media(max-width:640px){
+  #week .days button{flex:1 1 0;width:auto;min-width:0}
+  #week>button{flex:0 0 40px;min-width:0}
+  #week>.cal{flex:0 0 32px;margin-left:0}
+  #cal{top:128px}
+  /* 日课自己占一行 */
+  #todo{order:2;flex:1 1 100%}#kePan{order:3}
+  /* 字数单独一行，下面四个按钮排得开 */
+  .page .hint{flex:1 1 100%}
+  .page .hint:empty{display:none}
+  .page .btnrow{gap:4px 6px}
+  .page .btnrow>button{padding:0 6px;white-space:nowrap}
+  #lp{justify-content:space-between;gap:0}
+  #lp button{padding:0 4px;font-size:16px}
+  /* 墨迹的格子放大，手指点得准 */
+  #heat{--cell:26px;--h1:min(500px,82%)}
+  .hm{grid-template-columns:repeat(var(--n),26px)}
+  .hd{grid-template-rows:repeat(7,26px);grid-auto-columns:26px}
+  .hd a{line-height:26px}
+  .hw{grid-auto-rows:58px;height:200px;line-height:26px}
+  .hw span:last-child{height:26px}
+}
+@media(max-width:374px){#week .days button:nth-of-type(-n+2){display:none}#tools button{font-size:15px;letter-spacing:0;text-indent:0}}
+@media(max-width:350px){
+  #week .days button:nth-of-type(3){display:none}
+  .ch button{min-width:32px}
+  #heat{--cell:20px}
+  .hm{grid-template-columns:repeat(var(--n),20px)}
+  .hd{grid-template-rows:repeat(7,20px);grid-auto-columns:20px}
+  .hd a{line-height:20px}
+  .hw{grid-auto-rows:46px;height:158px;line-height:20px}
+  .hw span:last-child{height:20px}
+}
+/* 手机横过来：矮，抽屉尽量占满 */
+@media(max-height:500px) and (max-width:1130px){
+  #roll.open,#lsheet.open{top:2%;--h1:96%}
+  #heat.open,#diary.open{bottom:2%;--h1:96%}
+  .pull.open{z-index:25}
+  .pull.open .in{overflow:auto}
+  .pc{overflow:auto}.pc>*{flex-shrink:0}
+  #lpage .jianzhi{flex:1 0 auto}#lpage #lt{min-height:84px}
+  .kb #lpage h2{display:none}
+}
+/* 键盘出来了：正在写的那张纸只占键盘以上的地方。--kh 是看得见的高，--kt 是上沿，由 app.js 量 */
+.kb :is(#roll,#heat,#diary,#lsheet).open{top:calc(var(--kt) + 6px);bottom:auto;height:calc(var(--kh) - 12px);transition:none}
+.kb .pull.open{z-index:25}
+.kb #lp{display:none}
+.kb .page h2{margin-bottom:4px}
+.kb #app{padding-bottom:calc(var(--kb) + 22px)}
+.kb #box.open{flex:none;height:min(420px,calc(var(--kh) - 16px));min-height:0;max-height:none}
+.kb #box.open textarea{min-height:0;flex:1}
